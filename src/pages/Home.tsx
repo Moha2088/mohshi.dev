@@ -5,7 +5,11 @@ import { FadeInSection } from '../utils/FadeInSection';
 import { ParticleMorph } from '../three-js/particle-effect/ParticleMorph';
 
 const Home = () => {
-  usePageTitle('');  // Empty string for home page
+  usePageTitle('');
+
+  const hour = new Date().getHours()
+
+  let gifPath = hour >= 5 && hour < 12 ? "/cat-morning.gif" : hour >= 12 && hour < 18 ? "/cat-evening.gif" : "/cat-night.gif"
 
   return (
     <div>
@@ -17,9 +21,12 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
+            <div className='p-5'>
+                <img src={gifPath} className='rounded-xl w-80 h-44 md:w-[600px] md:h-[300px]' />
+            </div>
             <TypeAnimation
               sequence={[
-                'hi im mohamed',
+                'hi i`m mohamed',
               ]}
               wrapper="h1"
               cursor={true}
