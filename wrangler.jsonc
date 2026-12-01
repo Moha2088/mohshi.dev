@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mohshi-dev",
+  "compatibility_date": "2026-11-28",
+  "build": {
+    "command": "npm run build:assets",
+    "watch_dir": [
+      "src",
+      "worker",
+      "components",
+      "lib",
+      "index.html",
+      "vite.config.ts",
+      "wrangler.jsonc",
+      "tailwind.config.js",
+      "package.json"
+    ]
+  },
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true
+    }
+  ],
+  "secrets": {
+    "required": [
+        "FROM",
+        "TO"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
