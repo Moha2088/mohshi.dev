@@ -17,7 +17,7 @@ export function SkillLabel(props: SkillLabelProps) {
 
             {pulse && <div className="mt-0.5 w-2 h-2 animate-pulse rounded-xl bg-stone-900 dark:bg-white" />}
 
-            <p className="text-[9px] dark:text-stone-300">
+            <p className="text-[11px] dark:text-stone-300">
                 {children}
             </p>
         </div>

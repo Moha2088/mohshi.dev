@@ -25,7 +25,7 @@ export function ExperienceTab(props: ExperienceTabProps) {
                     <div className="text-xs">{duration}</div>
                 </div>
 
-                <div className="text-xs mb-10">
+                <div className="text-xs w-50 md:w-auto mb-10">
                     {text}
                 </div>
 
