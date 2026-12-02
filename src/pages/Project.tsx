@@ -1,8 +1,9 @@
 import { ProjectTab, ProjectTabProps } from "../components/ProjectTab"
+import { usePageTitle } from "../hooks/usePageTitle"
 import { FadeInSection } from "../utils/FadeInSection"
 
 const Project = () => {
-
+    usePageTitle("Projects")
 
     const projects: ProjectTabProps[] = [
         {

@@ -21,5 +21,5 @@ export function SkillLabel(props: SkillLabelProps) {
                 {children}
             </p>
         </div>
-    );
+    )
 }
