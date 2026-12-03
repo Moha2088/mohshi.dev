@@ -10,14 +10,12 @@ const Project = () => {
             name: "Planlake",
             description: "A project management tool with agentic AI features to help you plan and execute your projects more efficiently",
             github: "https://github.com/Moha2088/project-frontend",
-            link: "N/A",
-            skills: ["Hono.js", "Cloudflare Workers", "Supabase", "OpenAI Agents SDK", "Next.js", "TypeScript", "Tanstack Query", "PostgreSQL"]
+            skills: ["Hono.js", "Cloudflare Workers", "Bun", "Supabase", "Sentry", "OpenAI Agents SDK", "Next.js", "TypeScript", "Tanstack Query", "PostgreSQL"]
         },
         {
             name: "Notion Index",
             description: "Web scraper that finds relevant job postings, and writes them to a notion db on a schedule",
             github: "https://github.com/Moha2088/Notion-Index",
-            link: "https://github.com/Moha2088/Notion-Index",
             skills: ["Python", "Notion SDK", "BeautifulSoup", "Playwright", "Github Actions"]
         }
     ]

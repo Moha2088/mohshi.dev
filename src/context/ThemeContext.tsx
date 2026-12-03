@@ -1,11 +1,20 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, {
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+} from 'react';
 import { theme } from '../styles/theme';
+
+type ThemePreference = "light" | "dark" | "system";
 
 interface ThemeContextType {
     isDarkMode: boolean;
-    toggleTheme: (theme: "light" | "dark" | "system") => void;
+    toggleTheme: (theme: ThemePreference) => void;
     currentTheme: typeof theme.light | typeof theme.dark;
-    themePreference: "light" | "dark" | "system";
+    themePreference: ThemePreference;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -18,23 +27,22 @@ const ThemeContext = createContext<ThemeContextType>({
 const getSystemIsDark = () =>
     window.matchMedia("(prefers-color-scheme: dark)").matches;
 
+const isThemePreference = (value: string | null): value is ThemePreference =>
+    value === "light" || value === "dark" || value === "system";
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     children,
 }) => {
     const [isDarkMode, setIsDarkMode] = useState(true);
-    const [themePreference, setThemePreference] = useState<
-        "light" | "dark" | "system"
-    >("system");
+    const [themePreference, setThemePreference] =
+        useState<ThemePreference>("system");
+    const [isHydrated, setIsHydrated] = useState(false);
     const currentTheme = isDarkMode ? theme.dark : theme.light;
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem("theme") as
-            | "light"
-            | "dark"
-            | "system"
-            | null;
+        const savedTheme = localStorage.getItem("theme");
 
-        if (savedTheme) {
+        if (isThemePreference(savedTheme)) {
             setThemePreference(savedTheme);
             setIsDarkMode(
                 savedTheme === "system" ? getSystemIsDark() : savedTheme === "dark"
@@ -42,10 +50,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         } else {
             setIsDarkMode(getSystemIsDark());
         }
+
+        setIsHydrated(true);
     }, []);
 
     useEffect(() => {
-        if (themePreference !== "system") return;
+        if (!isHydrated || themePreference !== "system") return;
 
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
         const handleChange = (event: MediaQueryListEvent) =>
@@ -54,14 +64,16 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         setIsDarkMode(mediaQuery.matches);
         mediaQuery.addEventListener("change", handleChange);
         return () => mediaQuery.removeEventListener("change", handleChange);
-    }, [themePreference]);
+    }, [isHydrated, themePreference]);
 
     useEffect(() => {
+        if (!isHydrated) return;
+
         document.documentElement.classList.toggle("dark", isDarkMode);
         localStorage.setItem("theme", themePreference);
-    }, [isDarkMode, themePreference]);
+    }, [isDarkMode, isHydrated, themePreference]);
 
-    const toggleTheme = (theme: "light" | "dark" | "system") => {
+    const toggleTheme = useCallback((theme: ThemePreference) => {
         if (theme === "light") {
             setThemePreference("light");
             setIsDarkMode(false);
@@ -72,14 +84,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
             setThemePreference("system");
             setIsDarkMode(getSystemIsDark());
         }
-    };
+    }, []);
+
+    const value = useMemo(
+        () => ({ isDarkMode, toggleTheme, currentTheme, themePreference }),
+        [isDarkMode, toggleTheme, currentTheme, themePreference]
+    );
 
     return (
-        <ThemeContext.Provider
-            value={{ isDarkMode, toggleTheme, currentTheme, themePreference }}
-        >
-            {children}
-        </ThemeContext.Provider>
+        <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
     );
 };
 

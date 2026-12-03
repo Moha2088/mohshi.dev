@@ -12,7 +12,7 @@ interface NavItem {
 }
 
 const Navbar = () => {
-    const { isDarkMode, toggleTheme } = useTheme()
+    const { isDarkMode } = useTheme()
     const location = useLocation()
     const [activeTab, setActiveTab] = useState(location.pathname)
     const isMobile = useIsMobile()

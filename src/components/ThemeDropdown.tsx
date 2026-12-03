@@ -2,25 +2,30 @@
 import * as React from 'react';
 import { Menu } from '@base-ui/react/menu'
 import { useTheme } from '../context/ThemeContext';
-import { useEffect } from 'react';
 
 export default function ThemeDropdown() {
     const { themePreference, toggleTheme } = useTheme();
-    const [value, setValue] = React.useState<"system" | "light" | "dark">(themePreference);
 
-    useEffect(() => {
-        toggleTheme(value)
-    }, [value, toggleTheme]);
+    const themeMap: Record<string, string> = {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+    };
 
   return (
     <Menu.Root>
       <Menu.Trigger className="flex h-8 items-center justify-center gap-1.5 rounded-md  border-neutral-950 pl-3 pr-2 text-sm leading-none whitespace-nowrap font-normal text-neutral-950 select-none hover:not-data-disabled:bg-neutral-100 active:not-data-disabled:bg-neutral-200 data-pressed:bg-neutral-100 dark:border-white dark:bg-neutral-950 dark:text-white dark:hover:not-data-disabled:bg-neutral-800 dark:active:not-data-disabled:bg-neutral-700 data-disabled:border-neutral-500 data-disabled:text-neutral-500 disabled:border-neutral-500 disabled:text-neutral-500 dark:data-disabled:border-neutral-400 dark:data-disabled:text-neutral-400 dark:data-pressed:bg-neutral-800 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-neutral-950 dark:focus-visible:outline-white">
-        Sort <CaretDownIcon />
+        {themeMap[themePreference]} <CaretDownIcon />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner className="outline-hidden" sideOffset={8} align="start">
           <Menu.Popup className="rounded-md relative origin-(--transform-origin) border-neutral-950 bg-white py-1 text-neutral-950 shadow-[0.25rem_0.25rem_0] shadow-black/12 outline-hidden transition-[scale,opacity] duration-100 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 dark:border-white dark:bg-neutral-950 dark:text-white dark:shadow-none">
-            <Menu.RadioGroup value={value} onValueChange={setValue}>
+            <Menu.RadioGroup
+              value={themePreference}
+              onValueChange={(value) =>
+                toggleTheme(value as "light" | "dark" | "system")
+              }
+            >
               <Menu.RadioItem value="system" className={radioItemClass}>
                 <Menu.RadioItemIndicator className="col-start-1">
                   <CheckIcon />
