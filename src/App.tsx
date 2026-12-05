@@ -12,6 +12,7 @@ import About from './pages/About';
 import ErrorBoundary from './ErrorBoundary';
 import { NotFound } from './NotFound';
 import Contact from './pages/Contact';
+import Project from './pages/Project';
 
 const pageVariants = {
     initial: {
@@ -86,6 +87,10 @@ const App = () => {
                                                 path="/about"
                                                 element={<About />}
                                             />
+                                            <Route
+                                                path="/projects"
+                                                element={<Project />}
+                                             />
                                             <Route
                                                 path="/contact"
                                                 element={<Contact />}

@@ -3,6 +3,7 @@ import { TypeAnimation } from 'react-type-animation';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { FadeInSection } from '../utils/FadeInSection';
 import { ParticleMorph } from '../three-js/particle-effect/ParticleMorph';
+import ThemeDropdown from '../components/ThemeDropdown';
 
 const Home = () => {
     usePageTitle('');
