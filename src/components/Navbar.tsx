@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { theme } from '../styles/theme';
 import { useIsMobile } from '../hooks/useIsMobile';
 import ThemeDropdown from './ThemeDropdown';
+import PageDropdown from './PageDropdown';
 
 interface NavItem {
     path: string
@@ -52,71 +53,74 @@ const Navbar = () => {
                         />
                     </Link>
 
-                    <div className="flex items-center space-x-1">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.path}
-                                to={item.path}
-                                className={`px-3 py-2 text-sm rounded-lg transition-colors relative ${
-                                    activeTab === item.path
-                                        ? 'text-gray-900 dark:text-white'
-                                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
-                                }`}
-                            >
-                                {item.label}
-                                {activeTab === item.path && (
-                                    <motion.div
-                                        className="absolute inset-0 rounded-lg -z-10"
-                                        style={{
-                                            backgroundColor:
-                                                currentTheme.nav.bubble,
-                                        }}
-                                        layoutId="bubble"
-                                        transition={{
-                                            type: 'spring',
-                                            bounce: 0.2,
-                                            duration: 0.6,
-                                        }}
-                                    />
-                                )}
-                            </Link>
-                        ))}
-                    </div>
+
+
 
                     {!isMobile && 
-                        <div className='flex gap-3 text-gray-600 dark:text-white p-1.5 rounded-md'>
-                            <div>
-                                {new Date().getHours() >= 18 || new Date().getHours() < 5 
-                                ?
-                                <svg
-                                    className="w-4 h-4 mt-1.5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
+                        <div className="flex items-center space-x-1">
+                            {navItems.map((item) => (
+                                <Link
+                                    key={item.path}
+                                    to={item.path}
+                                    className={`px-3 py-2 text-sm rounded-lg transition-colors relative ${
+                                        activeTab === item.path
+                                            ? 'text-gray-900 dark:text-white'
+                                            : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                                    }`}
                                 >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                                    />
-                                </svg> 
+                                    {item.label}
+                                    {activeTab === item.path && (
+                                        <motion.div
+                                            className="absolute inset-0 rounded-lg -z-10"
+                                            style={{
+                                                backgroundColor:
+                                                    currentTheme.nav.bubble,
+                                            }}
+                                            layoutId="bubble"
+                                            transition={{
+                                                type: 'spring',
+                                                bounce: 0.2,
+                                                duration: 0.6,
+                                            }}
+                                        />
+                                    )}
+                                </Link>
+                            ))}
 
-                                :
-                                <svg
-                                    className="w-4 h-4 mt-1.5"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-                                    />
-                                </svg>
-                                }
+
+                             <div className='flex gap-3 text-gray-600 dark:text-white p-1.5 rounded-md'>
+                                <div>
+                                    {new Date().getHours() >= 18 || new Date().getHours() < 5 
+                                    ?
+                                    <svg
+                                        className="w-4 h-4 mt-1.5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                                        />
+                                    </svg> 
+
+                                    :
+                                    <svg
+                                        className="w-4 h-4 mt-1.5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                                        />
+                                    </svg>
+                                    }
                             </div>
 
                             <div>
@@ -124,9 +128,17 @@ const Navbar = () => {
                                     {time}
                                 </p>
                             </div>
-                    </div>                    
+                    </div>
+
+                    </div>
+
+                    
                     }
+
+                    
                     <ThemeDropdown />
+
+                    {isMobile && <PageDropdown activeTab={activeTab} /> }
                 </div>
             </nav>
         </header>

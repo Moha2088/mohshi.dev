@@ -24,17 +24,28 @@ export function ProjectTab(props: ProjectTabProps) {
                     {description}
                 </div>
 
-                <div className="flex gap-5 justify-center mb-10">
-                    <a 
-                        href={github} 
-                        target="_blank" 
-                        rel="noopener"
-                        className="font-bold hover:underline"
-                    >
-                        Github
-                    </a>
+                <div className="flex">
+                    <div className="flex gap-3 flex-wrap">
+                        {skills.map((s) => (
+                            <SkillLabel 
+                                key={s}
+                            >
+                                {s}
+                            </SkillLabel>
+                        ))}
+                    </div>
 
-                    {link &&
+                    <div className="flex items-end mr-10">
+                        <a
+                            href={props.github}
+                            target="_blank"
+                            rel="noopener"
+                            className="font-bold hover:underline"
+                        > 
+                            Github
+                        </a>
+
+                        {link &&
                         <a 
                             href={link} 
                             target="_blank" 
@@ -44,16 +55,7 @@ export function ProjectTab(props: ProjectTabProps) {
                             Site
                         </a>
                     }
-                </div>
-
-                <div className="flex gap-3 flex-wrap">
-                    {skills.map((s) => (
-                        <SkillLabel 
-                            key={s}
-                        >
-                            {s}  
-                        </SkillLabel>
-                    ))}
+                    </div>
                 </div>
             </div>
         </div>

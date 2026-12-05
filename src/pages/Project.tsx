@@ -34,7 +34,8 @@ const Project = () => {
 
             <FadeInSection delay={1}>
                 {projects.map((p) => (
-                    <ProjectTab 
+                    <ProjectTab
+                        key={p.name}
                         name={p.name} 
                         description={p.description} 
                         link={p.link} 
