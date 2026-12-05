@@ -44,7 +44,7 @@ const Navbar = () => {
     return (
         <header className="w-full backdrop-blur-sm">
             <nav className="container-width py-4">
-                <div className="flex flex-wrap items-center justify-between">
+                <div className={`flex flex-wrap items-center ${!isMobile ? "justify-between" : ""}`}>
                     <Link to="/" className="flex items-center space-x-2">
                         <img
                             src="/my-image.jpg"
@@ -52,9 +52,6 @@ const Navbar = () => {
                             className="w-8 h-8"
                         />
                     </Link>
-
-
-
 
                     {!isMobile && 
                         <div className="flex items-center space-x-1">
@@ -128,17 +125,16 @@ const Navbar = () => {
                                     {time}
                                 </p>
                             </div>
-                    </div>
+                        </div>
 
-                    </div>
+                </div>}
 
-                    
-                    }
 
-                    
-                    <ThemeDropdown />
+                        <div className={`  ${isMobile ? "flex gap-5 ml-30" :""}`}>
+                            <ThemeDropdown />
 
-                    {isMobile && <PageDropdown activeTab={activeTab} /> }
+                            {isMobile && <PageDropdown activeTab={activeTab} /> }
+                        </div>
                 </div>
             </nav>
         </header>
